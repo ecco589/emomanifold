@@ -3,6 +3,8 @@ import { copy, type Lang } from "./i18n";
 import { Demo } from "./components/Demo";
 import "./styles.css";
 
+const paperUrl = "https://arxiv.org/abs/2611.23932";
+
 function parentLang(): Lang | null {
   try {
     if (window.parent === window) return null;
@@ -81,8 +83,7 @@ export function App() {
         </a>
         <nav>
           <a href="#robot">{lang === "zh" ? "实机视频" : "Robot video"}</a>
-          <a href="https://github.com/ecco589/emomanifold" target="_blank" rel="noopener noreferrer">{t.links.github}</a>
-          <a href="https://arxiv.org/abs/2611.23932" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href={paperUrl}>{lang === "zh" ? "论文" : "Paper"} (arXiv)</a>
           <button
             type="button"
             className="lang"
@@ -142,7 +143,7 @@ export function App() {
       </section>
 
       <footer>
-        <p><a href="https://github.com/ecco589/emomanifold">GitHub</a> · <a href="https://arxiv.org/abs/2611.23932">arXiv:2611.23932</a> · <a href="./robot/emo-h2a.mp4">{lang === "zh" ? "实机视频" : "Robot video"} (MP4)</a></p>
+        <p><a href={paperUrl}>arXiv:2611.23932</a> · <a href="./robot/emo-h2a.mp4">{lang === "zh" ? "实机视频" : "Robot video"} (MP4)</a></p>
       </footer>
     </div>
   );

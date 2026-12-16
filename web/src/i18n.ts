@@ -6,9 +6,6 @@ export const copy = {
     paperTitle:
       "Emo-H2A: Driving a Facial Robot Directly from LLM Hidden States at Token Rate",
     authors: "",
-    links: {
-      github: "GitHub",
-    },
     langSwitch: "中文",
     abstractTitle: "Abstract",
     abstract:
@@ -48,17 +45,12 @@ export const copy = {
     emptyChat: "The face will move as the model writes.",
     you: "You",
     model: "EmoManifold",
-    footer:
-      "Source code is on GitHub. Manuscript drafts are in the repository under RAL/.",
   },
   zh: {
     brand: "EmoManifold",
     paperTitle:
       "Emo-H2A: Driving a Facial Robot Directly from LLM Hidden States at Token Rate",
     authors: "",
-    links: {
-      github: "GitHub",
-    },
     langSwitch: "EN",
     abstractTitle: "摘要",
     abstract:
@@ -97,6 +89,5 @@ export const copy = {
     emptyChat: "模型开始写字时，表情会跟着动。",
     you: "你",
     model: "EmoManifold",
-    footer: "源代码在 GitHub。文稿在仓库的 RAL/ 目录。",
   },
 } as const;
