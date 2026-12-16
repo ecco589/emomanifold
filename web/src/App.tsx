@@ -65,6 +65,12 @@ export function App() {
   const embed = new URLSearchParams(window.location.search).has("embed");
   const t = copy[lang];
 
+  useEffect(() => {
+    if (!embed && location.hash === "#robot") {
+      document.getElementById("robot")?.scrollIntoView();
+    }
+  }, [embed]);
+
   if (embed) return <Embed lang={lang} />;
 
   return (
@@ -74,7 +80,9 @@ export function App() {
           {t.brand}
         </a>
         <nav>
-          <a href="https://github.com/ecco589/emomanifold">{t.links.github}</a>
+          <a href="#robot">{lang === "zh" ? "实机视频" : "Robot video"}</a>
+          <a href="https://github.com/ecco589/emomanifold" target="_blank" rel="noopener noreferrer">{t.links.github}</a>
+          <a href="https://arxiv.org/abs/2611.23932" target="_blank" rel="noopener noreferrer">arXiv</a>
           <button
             type="button"
             className="lang"
@@ -93,6 +101,31 @@ export function App() {
 
       <Demo lang={lang} />
 
+      <section className="robot-film" id="robot" aria-labelledby="film-heading">
+        <div className="section-head">
+          <h2 id="film-heading">{lang === "zh" ? "29 自由度机器人实机演示" : "Emo-H2A on a 29-DoF robot"}</h2>
+        </div>
+        <p>{lang === "zh"
+          ? "同一句回复，五种驱动方法。观察机器人何时开始回应，以及表情如何随语义变化。"
+          : "Compare five ways to animate the same reply. Watch when the face first responds and how its expression changes as the reply unfolds."}</p>
+        <video controls playsInline preload="none" poster="./robot/emo-h2a.jpg" src="./robot/emo-h2a.mp4"
+          aria-label={lang === "zh" ? "Emo-H2A 实机对照实验" : "Emo-H2A robot comparison"}>
+          <a href="./robot/emo-h2a.mp4">Emo-H2A (MP4)</a>
+        </video>
+        <div className="film-cues">
+          {([[52, "0:52", "Robot response", "实机回应"], [76, "1:16", "Five methods", "五种方法"], [90, "1:30", "Latency", "响应延迟"]] as const)
+            .map(([seconds, clock, en, zh]) => (
+              <button key={seconds} type="button" onClick={(event) => {
+                const video = event.currentTarget.closest("section")?.querySelector("video");
+                if (video) {
+                  video.currentTime = seconds;
+                  void video.play().catch(() => video.focus());
+                }
+              }}>{clock} {lang === "zh" ? zh : en}</button>
+            ))}
+        </div>
+      </section>
+
       <section className="method">
         <div className="section-head">
           <h2>{t.methodTitle}</h2>
@@ -109,7 +142,7 @@ export function App() {
       </section>
 
       <footer>
-        <p>{t.footer}</p>
+        <p><a href="https://github.com/ecco589/emomanifold">GitHub</a> · <a href="https://arxiv.org/abs/2611.23932">arXiv:2611.23932</a> · <a href="./robot/emo-h2a.mp4">{lang === "zh" ? "实机视频" : "Robot video"} (MP4)</a></p>
       </footer>
     </div>
   );
