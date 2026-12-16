@@ -470,3 +470,15 @@ footer {
     padding: 8px;
   }
 }
+
+.robot-film { margin: 36px 0 48px; scroll-margin-top: 24px; }
+.robot-film p { color: var(--muted); margin: 6px 0 16px; max-width: 76ch; }
+.robot-film video { width: 100%; aspect-ratio: 16/9; display: block; background: white; border: 1px solid var(--line); }
+.film-cues { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 12px; }
+.film-cues button, footer a { color: var(--accent); text-underline-offset: 4px; text-decoration: underline; }
+.film-cues button { background: none; border: none; cursor: pointer; padding: 4px 0; font-size: 15px; }
+.film-cues button:hover, nav a:hover { color: #1f6596; }
+@media (max-width: 560px) {
+  .top { flex-direction: column; gap: 8px; }
+  .top nav { justify-content: flex-start; font-size: 14px; }
+}

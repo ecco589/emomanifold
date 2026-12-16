@@ -1,8 +1,14 @@
-# EmoManifold
+# Emo-H2A · EmoManifold
+
+[论文 arXiv:2611.23932](https://arxiv.org/abs/2611.23932) · [在线交互](https://emomanifold.imcrl.com/) · [观看实机视频](https://emomanifold.imcrl.com/#robot) · [MP4](web/public/robot/emo-h2a.mp4)
+
+[![Emo-H2A 实机演示，点击观看 2 分 02 秒视频](web/public/robot/emo-h2a.jpg)](https://emomanifold.imcrl.com/#robot)
+
+在 29 自由度面部机器人上观察句内表情变化。视频包括实机回应（0:52）、同一句话的五种驱动方法（1:16）和首次响应时间对比（1:30）。
 
 EmoManifold（文稿中的系统名是 Emo-H2A）从大语言模型的隐状态读取逐 token 的连续情感，并驱动一张脸。它不要求模型说出情绪标签。流式解码时取出末层隐状态，投影到预先从极词和解嵌入矩阵构造的效价、唤醒度、支配度（VAD）轴上，再用 FKCN 把效价–唤醒度映射成七种基本表情的混合权重，交给 Grimace 画成漫画脸。若本机另有 29 自由度面部驱动，同一组权重也可以下发到实机。
 
-项目页：<https://ecco589.github.io/emomanifold/>
+[GitHub Pages 镜像](https://ecco589.github.io/emomanifold/)
 
 仓库根目录的代码以 MIT 许可证发布，版权人 Yige Liu，2026。见 [LICENSE](LICENSE)。第三方组件见 [NOTICE](NOTICE)。
 
